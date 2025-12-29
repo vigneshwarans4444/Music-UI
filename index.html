@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Player UI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="player">
+
+  <!-- TRACK -->
+  <input type="radio" name="track" id="t1" checked>
+  <input type="radio" name="track" id="t2">
+  <input type="radio" name="track" id="t3">
+
+  <!-- PLAY -->
+  <input type="checkbox" id="play">
+
+  <!-- ALBUM -->
+  <div class="album-art">
+    <img src="https://sund-images.sunnxt.com/68016/1920x1080_cf7ef722-6386-4437-b37b-9a910e6566e8.jpg" class="img1">
+    <img src="https://www.tamil2lyrics.com/wp-content/uploads/2017/11/azhage.png" class="img2">
+    <img src="https://i.ytimg.com/vi/mfw2sMi6lrw/maxresdefault.jpg" class="img3">
+  </div>
+
+  <!-- INFO -->
+  <div class="track-info">
+    <h3 class="title1">The Life Of Ram</h3>
+    <h3 class="title2">Azhage Azhage</h3>
+    <h3 class="title3">Bodhai Kaname</h3>
+
+    <p class="artist1">Pradeep Kumar</p>
+    <p class="artist2">Nishan K</p>
+    <p class="artist3">Vishal Chandrashekhar</p>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrapper">
+    <div class="progress">
+      <div class="bar"></div>
+      <span class="dot"></span>
+    </div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls c1">
+    <label for="t3">⏮</label>
+    <label for="play" class="pp">
+      <span class="play">▶</span>
+      <span class="pause">⏸</span>
+    </label>
+    <label for="t2">⏭</label>
+  </div>
+
+  <div class="controls c2">
+    <label for="t1">⏮</label>
+    <label for="play" class="pp">
+      <span class="play">▶</span>
+      <span class="pause">⏸</span>
+    </label>
+    <label for="t3">⏭</label>
+  </div>
+
+  <div class="controls c3">
+    <label for="t2">⏮</label>
+    <label for="play" class="pp">
+      <span class="play">▶</span>
+      <span class="pause">⏸</span>
+    </label>
+    <label for="t1">⏭</label>
+  </div>
+
+</div>
+
+</body>
+</html>

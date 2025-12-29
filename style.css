@@ -1,0 +1,156 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.player {
+  width: 320px;
+  background: #020617;
+  padding: 25px;
+  border-radius: 16px;
+  color: #e5e7eb;
+}
+
+/* ALBUM */
+.album-art {
+  height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  position: relative;
+}
+.album-art img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: 0.4s;
+}
+
+/* INFO */
+.track-info {
+  text-align: center;
+}
+.track-info h3 {
+  display: none;
+  color: #5eead4;
+}
+.track-info p {
+  display: none;
+  color: #c7d2fe;
+}
+
+/* PROGRESS */
+.progress-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 18px 0;
+}
+.progress {
+  width: 80%;
+  height: 6px;
+  background: #1e293b;
+  border-radius: 10px;
+  position: relative;
+}
+.progress .bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #5eead4, #818cf8);
+}
+.progress .dot {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 12px;
+  height: 12px;
+  background: #e5e7eb;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* CONTROLS */
+.controls {
+  display: none;
+  justify-content: center;
+  gap: 28px;
+}
+.controls label {
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* PLAY PAUSE ICON */
+.pp .pause { display: none; }
+#play:checked ~ .controls .pp .play { display: none; }
+#play:checked ~ .controls .pp .pause { display: inline; }
+
+/* INPUTS */
+input { display: none; }
+
+/* ACTIVE */
+#t1:checked ~ .album-art .img1 { opacity: 1; }
+#t2:checked ~ .album-art .img2 { opacity: 1; }
+#t3:checked ~ .album-art .img3 { opacity: 1; }
+
+#t1:checked ~ .track-info .title1,
+#t1:checked ~ .track-info .artist1 { display: block; }
+
+#t2:checked ~ .track-info .title2,
+#t2:checked ~ .track-info .artist2 { display: block; }
+
+#t3:checked ~ .track-info .title3,
+#t3:checked ~ .track-info .artist3 { display: block; }
+
+#t1:checked ~ .controls.c1 { display: flex; }
+#t2:checked ~ .controls.c2 { display: flex; }
+#t3:checked ~ .controls.c3 { display: flex; }
+
+/* RESET + PLAY */
+#play:not(:checked) ~ .progress-wrapper .bar,
+#play:not(:checked) ~ .progress-wrapper .dot {
+  animation: none;
+  width: 0;
+  left: 0;
+}
+
+/* TRACK BASED RESET */
+#t1:checked ~ #play:checked ~ .progress-wrapper .bar {
+  animation: bar1 14s linear infinite;
+}
+#t2:checked ~ #play:checked ~ .progress-wrapper .bar {
+  animation: bar2 14s linear infinite;
+}
+#t3:checked ~ #play:checked ~ .progress-wrapper .bar {
+  animation: bar3 14s linear infinite;
+}
+
+#t1:checked ~ #play:checked ~ .progress-wrapper .dot {
+  animation: dot1 14s linear infinite;
+}
+#t2:checked ~ #play:checked ~ .progress-wrapper .dot {
+  animation: dot2 14s linear infinite;
+}
+#t3:checked ~ #play:checked ~ .progress-wrapper .dot {
+  animation: dot3 14s linear infinite;
+}
+
+/* KEYFRAMES */
+@keyframes bar1 { from { width: 0 } to { width: 100% } }
+@keyframes bar2 { from { width: 0 } to { width: 100% } }
+@keyframes bar3 { from { width: 0 } to { width: 100% } }
+
+@keyframes dot1 { from { left: 0 } to { left: 100% } }
+@keyframes dot2 { from { left: 0 } to { left: 100% } }
+@keyframes dot3 { from { left: 0 } to { left: 100% } }
